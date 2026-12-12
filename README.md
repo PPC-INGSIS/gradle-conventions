@@ -21,6 +21,7 @@ Con las convenciones:
 | `ppc.kotlin-service` | Cualquier servicio | Kotlin sobre Java 21, Spring Boot (Web MVC y Actuator), ktlint, detekt, cobertura mínima del 80% con JaCoCo y la instalación de los git hooks |
 | `ppc.kotlin-jpa-service` | Servicios que guardan datos en Postgres | Todo lo anterior, más Spring Data JPA, el driver de PostgreSQL, migraciones con Flyway y tests con Testcontainers |
 | `ppc.kotlin-security` | Servicios que reciben pedidos con un token de Auth0 | Validación del JWT (resource server de OAuth2) y las librerías para testearla con tokens falsos |
+| `ppc.newrelic` | Servicios que mandan datos a New Relic | Baja el agente de Java y lo deja en `build/newrelic/newrelic.jar` al armar el `bootJar`, para que el `Dockerfile` lo copie. Suma `newrelic-api` para leer el trace id |
 
 `ppc.kotlin-jpa-service` aplica `ppc.kotlin-service` por dentro: un servicio con base de datos pide un solo plugin.
 
@@ -43,6 +44,7 @@ Ojo: apenas se aplica, Spring Security exige un token en **todos** los endpoints
 | Java | 21 |
 | ktlint (plugin de Gradle) | 12.1.1 |
 | detekt | 1.23.7 |
+| Agente de New Relic | 9.5.0 |
 
 Las versiones de las librerías de Spring las define el BOM de Spring Boot.
 
@@ -132,6 +134,7 @@ El workflow `Publish` toma la versión del tag y publica en GitHub Packages. Des
 src/main/kotlin/
 ├── ppc.kotlin-service.gradle.kts       ← el nombre del archivo es el id del plugin
 ├── ppc.kotlin-jpa-service.gradle.kts
-└── ppc.kotlin-security.gradle.kts
+├── ppc.kotlin-security.gradle.kts
+└── ppc.newrelic.gradle.kts
 build.gradle.kts                        ← versiones de los plugins que se aplican, y publicación
 ```
